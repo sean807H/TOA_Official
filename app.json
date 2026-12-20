@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "TOA Engineering",
+    "slug": "toa-engineering",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro"
+    },
+    "splash": {
+      "backgroundColor": "#f4f7fb"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "kr.co.toaengineering.app"
+    },
+    "android": {
+      "package": "kr.co.toaengineering.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0b2d5c"
+      }
+    },
+    "plugins": [
+      "expo-video"
+    ]
+  }
+}
