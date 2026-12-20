@@ -1,3 +1,17 @@
+import workflowStepA from '../assets/workflow-step-a.jpg';
+import workflowStepB from '../assets/workflow-step-b.jpg';
+import workflowStepC from '../assets/workflow-step-c.jpg';
+import workflowStepD from '../assets/workflow-step-d.jpg';
+import workflowStepE from '../assets/workflow-step-e.jpg';
+import workflowStepF from '../assets/workflow-step-f.jpg';
+import workflowStepG from '../assets/workflow-step-g.jpg';
+import workflowStepH from '../assets/workflow-step-h.jpg';
+import workflowStepI from '../assets/workflow-step-i.jpg';
+import deliverableDSM from '../assets/deliverable-dsm.jpg';
+import deliverableOrthophoto from '../assets/deliverable-orthophoto.jpg';
+import deliverable3DModel from '../assets/deliverable-3d-model.jpg';
+import deliverableTopographicMap from '../assets/deliverable-topographic-map.jpg';
+
 export const COLORS = {
   primary: '#0b2d5c',
   primaryLight: '#164b8a',
@@ -90,37 +104,37 @@ export const businessAreas = [
 ];
 
 export const workflow = [
-  { title: '작업계획 수립', image: require('../assets/workflow-step-a.jpg') },
-  { title: '대공표지 설치', image: require('../assets/workflow-step-b.jpg') },
-  { title: '지상기준점 측량 (GCP)', image: require('../assets/workflow-step-c.jpg') },
-  { title: '드론 사진 촬영', image: require('../assets/workflow-step-d.jpg') },
-  { title: '항공삼각측량 / Point Cloud 생성', image: require('../assets/workflow-step-g.jpg') },
-  { title: '수치표면모델 (DSM) 생성', image: require('../assets/workflow-step-e.jpg') },
-  { title: '정사영상지도 제작', image: require('../assets/workflow-step-f.jpg') },
-  { title: '지형지물 3D 묘사 / 수치지형도 제작', image: require('../assets/workflow-step-h.jpg') },
-  { title: '품질관리 및 정밀점검', image: require('../assets/workflow-step-i.jpg') },
+  { title: '작업계획 수립', image: workflowStepA },
+  { title: '대공표지 설치', image: workflowStepB },
+  { title: '지상기준점 측량 (GCP)', image: workflowStepC },
+  { title: '드론 사진 촬영', image: workflowStepD },
+  { title: '항공삼각측량 / Point Cloud 생성', image: workflowStepG },
+  { title: '수치표면모델 (DSM) 생성', image: workflowStepE },
+  { title: '정사영상지도 제작', image: workflowStepF },
+  { title: '지형지물 3D 묘사 / 수치지형도 제작', image: workflowStepH },
+  { title: '품질관리 및 정밀점검', image: workflowStepI },
 ];
 
 export const deliverables = [
   {
     title: '수치표면모델 (DSM)',
     description: '고도 정보 기반 정밀 지형·지물 표면 모델',
-    image: require('../assets/deliverable-dsm.jpg'),
+    image: deliverableDSM,
   },
   {
     title: '정사영상 (Ortho-image)',
     description: '기하보정이 완료된 고해상도 정밀 영상지도',
-    image: require('../assets/deliverable-orthophoto.jpg'),
+    image: deliverableOrthophoto,
   },
   {
     title: '3D 모델링',
     description: '실감형 입체 지형·시설물 3차원 모델',
-    image: require('../assets/deliverable-3d-model.jpg'),
+    image: deliverable3DModel,
   },
   {
     title: '수치지형도 제작 (벡터화)',
     description: '설계 및 GIS 연계가 가능한 정밀 벡터 지형도',
-    image: require('../assets/deliverable-topographic-map.jpg'),
+    image: deliverableTopographicMap,
   },
 ];
 
