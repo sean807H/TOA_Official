@@ -198,3 +198,12 @@ export const facts = [
   { value: '기술사 보유', label: '측량 및 지형공간정보기술사 직접 지휘' },
   { value: '면허 2종', label: '공공측량업 · 지질조사 및 탐사업' },
 ];
+
+// 배포 주소. 자체 도메인을 연결하면 이 값만 바꾸면 됩니다.
+export const SITE_URL = 'https://toaofficial.vercel.app';
+
+// 검색엔진 소유 확인 코드 (서치 콘솔 / 서치어드바이저의 "HTML 태그" 방식에서 발급)
+export const SITE_VERIFICATION = {
+  google: 'TFtj13Kb8suFdgiaLRV0Lmv2yy0oSkIhKPzcDpFv5l0',
+  naver: '',
+};
