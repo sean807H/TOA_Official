@@ -205,5 +205,5 @@ export const SITE_URL = 'https://toaofficial.vercel.app';
 // 검색엔진 소유 확인 코드 (서치 콘솔 / 서치어드바이저의 "HTML 태그" 방식에서 발급)
 export const SITE_VERIFICATION = {
   google: 'TFtj13Kb8suFdgiaLRV0Lmv2yy0oSkIhKPzcDpFv5l0',
-  naver: '',
+  naver: 'c09115052da50d0ffbeba50a2f699391458d4026',
 };
