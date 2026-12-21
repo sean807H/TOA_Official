@@ -1,0 +1,495 @@
+/* 기준은 데스크톱이고, 아래 미디어 쿼리에서 좁은 화면을 덮어씁니다. */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: 88px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.heroLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* 측량 표지색 눈금 */
+.heroLabel::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.heroTitle {
+  margin-bottom: 24px;
+  font-size: clamp(38px, 4.7vw, 62px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.heroDescription {
+  max-width: 440px;
+  margin-bottom: 36px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.heroVideoFrame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.heroVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroCaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 실적 요약 / 발주처 ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 88px;
+  border-top: 2px solid var(--ink);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 24px 28px;
+  border-left: 1px solid var(--line);
+}
+
+.fact:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.factValue {
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.factLabel {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.clients {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.clientsLabel {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.clientList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+/* ---------- 섹션 공통 ---------- */
+
+.section {
+  --rule: var(--ink);
+  --sub: var(--muted);
+  --hairline: var(--line);
+
+  padding: 112px 0;
+  scroll-margin-top: var(--header-height, 72px);
+}
+
+.softSection {
+  background: var(--soft);
+}
+
+.darkSection {
+  --rule: rgb(255 255 255 / 0.85);
+  --sub: rgb(255 255 255 / 0.66);
+  --hairline: rgb(255 255 255 / 0.16);
+
+  background: var(--navy);
+  color: var(--white);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: 72px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 24px;
+  margin-bottom: 56px;
+  padding-top: 22px;
+  border-top: 2px solid var(--rule);
+}
+
+.sectionIndex {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sectionTitle {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.sectionDescription {
+  justify-self: end;
+  color: var(--sub);
+  font-size: 16px;
+  text-align: right;
+}
+
+.itemIndex {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bodyText {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- 01 핵심역량 ---------- */
+
+.capabilityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.capability {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.capabilityTitle {
+  margin: 28px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* ---------- 02 사업 분야 ---------- */
+
+.areaHead,
+.areaRow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 40px;
+}
+
+.areaHead {
+  padding-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.areaRow {
+  padding: 30px 0 34px;
+  border-top: 1px solid var(--line);
+}
+
+.areaRow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.areaTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.areaLabel {
+  display: none;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.areaList {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.areaList li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.areaList li::before {
+  content: '';
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--muted);
+}
+
+.strengthList {
+  font-weight: 600;
+}
+
+.strengthList li::before {
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- 03 드론 측량 프로세스 ---------- */
+
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.stepImageFrame {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  height: 82px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.stepImage {
+  object-fit: cover;
+}
+
+.stepIndex {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-on-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stepTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- 04 주요 결과물 ---------- */
+
+.deliverableGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+}
+
+.deliverableImageFrame {
+  position: relative;
+  aspect-ratio: 1340 / 914;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* 사진 세 장은 틀과 비율이 같고, 흰 바탕 도면은 잘리지 않게 전체를 보여줍니다. */
+.deliverableImage {
+  object-fit: contain;
+}
+
+.deliverableCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 16px;
+}
+
+.deliverableTitle {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* ---------- 태블릿 (< 980px) ---------- */
+
+@media (width < 980px) {
+  .hero {
+    padding-top: 56px;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .heroDescription {
+    max-width: 560px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+
+  .fact:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .sectionHeader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    margin-bottom: 40px;
+  }
+
+  .sectionDescription {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .capabilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .areaHead {
+    display: none;
+  }
+
+  .areaRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .areaLabel {
+    display: block;
+  }
+
+  .stepGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 모바일 (< 680px) ---------- */
+
+@media (width < 680px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .heroDescription {
+    font-size: 16px;
+  }
+
+  .buttonRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fact {
+    padding: 18px 16px 20px;
+  }
+
+  .factValue {
+    font-size: 24px;
+  }
+
+  .factLabel {
+    font-size: 13px;
+  }
+
+  .clients {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .sectionTitle {
+    font-size: 28px;
+  }
+
+  .capabilityGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .capabilityTitle {
+    margin-top: 14px;
+  }
+
+  .stepGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepImageFrame {
+    width: 96px;
+    height: 66px;
+  }
+
+  .deliverableGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
