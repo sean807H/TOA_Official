@@ -1,0 +1,412 @@
+/* 기준(560px~979px) 스타일을 먼저 쓰고, 아래 미디어 쿼리에서 좁은 화면/넓은 화면을 덮어씁니다. */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 76px 24px;
+  background: var(--background);
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.heroContent {
+  min-width: 0;
+}
+
+.heroEyebrow {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.heroTitle {
+  max-width: 590px;
+  margin-bottom: 18px;
+  color: var(--primary);
+  font-size: 36px;
+  line-height: 46px;
+  font-weight: 800;
+}
+
+.heroTitleAccent {
+  color: var(--accent);
+}
+
+.heroDescription {
+  max-width: 540px;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 27px;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.heroVisual {
+  align-self: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.heroVideoFrame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--primary);
+}
+
+.heroVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroVideoCaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 76px 24px;
+  scroll-margin-top: calc(var(--header-height, 70px) + 12px);
+}
+
+.altSection {
+  background: var(--background);
+}
+
+.sectionInner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.sectionHeading {
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 31px;
+  line-height: 41px;
+  font-weight: 800;
+}
+
+.sectionDescription {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.cardTitle {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 700;
+}
+
+.bodyText {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* ---------- 핵심역량 ---------- */
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.capabilityCard {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardNumber {
+  margin-bottom: 18px;
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* ---------- 사업 분야 ---------- */
+
+.businessGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.businessCard {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.businessCardHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.businessNumber {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.businessTitle {
+  flex: 1 1 0%;
+  margin-bottom: 0;
+}
+
+.listLabel {
+  margin: 14px 0 7px;
+  color: var(--primary-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bulletText {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bulletText > span {
+  flex-shrink: 0;
+}
+
+/* ---------- 드론 측량 프로세스 ---------- */
+
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.stepImageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.9;
+  overflow: hidden;
+  background: var(--image-placeholder);
+}
+
+.stepImage {
+  object-fit: cover;
+}
+
+.stepCardContent {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.stepBadge {
+  flex-shrink: 0;
+  width: 30px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stepTitle {
+  flex: 1 1 0%;
+  min-width: 0;
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+/* ---------- 주요 결과물 ---------- */
+
+.deliverablesPanel {
+  margin-top: 44px;
+}
+
+.deliverablesHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.subheading {
+  color: var(--primary);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 800;
+}
+
+.deliverablesHint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.deliverableGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.deliverableCard {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.deliverableImageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--image-placeholder);
+}
+
+.deliverableImage {
+  object-fit: contain;
+}
+
+/* ---------- 좁은 화면 (< 560px) ---------- */
+
+@media (width < 560px) {
+  .hero {
+    padding: 44px 20px;
+  }
+
+  .buttonRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .section {
+    padding: 48px 20px;
+  }
+
+  .cardGrid {
+    gap: 12px;
+  }
+
+  .deliverablesHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .deliverableGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ---------- 프로세스 3열 (>= 760px) ---------- */
+
+@media (width >= 760px) {
+  .stepGrid {
+    grid-template-columns: repeat(3, 31%);
+    justify-content: space-between;
+  }
+
+  .stepCard {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .stepImageFrame {
+    flex-shrink: 0;
+    width: 88px;
+    height: 76px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+
+  .stepCardContent {
+    flex: 1 1 0%;
+    padding: 0;
+  }
+}
+
+/* ---------- 데스크톱 (>= 980px) ---------- */
+
+@media (width >= 980px) {
+  .heroInner {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .heroContent {
+    flex: 1 1 0%;
+  }
+
+  .heroTitle {
+    font-size: 50px;
+    line-height: 64px;
+  }
+
+  .heroVisual {
+    width: 46%;
+  }
+
+  .cardGrid,
+  .deliverableGrid {
+    grid-template-columns: repeat(4, 23%);
+    justify-content: space-between;
+  }
+
+  .businessGrid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .businessCard {
+    width: 31%;
+  }
+}

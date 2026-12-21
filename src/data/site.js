@@ -12,17 +12,6 @@ import deliverableOrthophoto from '../assets/deliverable-orthophoto.jpg';
 import deliverable3DModel from '../assets/deliverable-3d-model.jpg';
 import deliverableTopographicMap from '../assets/deliverable-topographic-map.jpg';
 
-export const COLORS = {
-  primary: '#0b2d5c',
-  primaryLight: '#164b8a',
-  accent: '#0077b6',
-  background: '#f4f7fb',
-  text: '#1f2937',
-  muted: '#5a6675',
-  border: '#dce3ec',
-  white: '#ffffff',
-};
-
 export const capabilities = [
   {
     number: '01',
@@ -172,12 +161,28 @@ export const geoRecords = [
   ['2024-10-10', '삼동배수분구 외 1개소 도시침수예방사업 기본 및 실시설계용역'],
 ];
 
+export const CONTACT_EMAIL = 'cjskms@naver.com';
+export const CONTACT_PHONE = '02-2142-9296';
+
+export const recordTypes = {
+  survey: {
+    title: '측량 수행실적',
+    description: '(주)토아엔지니어링 공공측량·드론측량·설계측량 주요 용역 수행 실적',
+    records: surveyRecords,
+  },
+  geo: {
+    title: '지반조사 수행실적',
+    description: '지질조사 및 탐사업 (엔지니어링사업 토질·지질) 등록 업체',
+    records: geoRecords,
+  },
+};
+
 export const menuItems = [
-  { label: '회사소개', page: 'home' },
-  { label: '핵심역량', section: 'capabilities' },
-  { label: '사업분야', section: 'business' },
-  { label: '드론프로세스', section: 'process' },
-  { label: '측량 실적', page: 'survey' },
-  { label: '지반조사 실적', page: 'geo' },
-  { label: '문의', section: 'contact' },
+  { label: '회사소개', href: '/' },
+  { label: '핵심역량', href: '/#capabilities', section: 'capabilities' },
+  { label: '사업분야', href: '/#business', section: 'business' },
+  { label: '드론프로세스', href: '/#process', section: 'process' },
+  { label: '측량 실적', href: '/records/survey' },
+  { label: '지반조사 실적', href: '/records/geo' },
+  { label: '문의', href: '/#contact', section: 'contact' },
 ];

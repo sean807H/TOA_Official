@@ -1,0 +1,152 @@
+.cta {
+  padding: 64px 24px;
+  background: var(--background);
+  scroll-margin-top: calc(var(--header-height, 70px) + 12px);
+}
+
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.ctaCopy {
+  flex: 1 1 0%;
+  max-width: 680px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ctaTitle {
+  margin: 10px 0 12px;
+  color: var(--primary);
+  font-size: 31px;
+  line-height: 42px;
+  font-weight: 800;
+}
+
+.ctaDescription {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ctaAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 230px;
+}
+
+.ctaActionNote {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer {
+  padding: 34px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+.footerInner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 26px;
+}
+
+.footerBlock {
+  flex: 1 1 0%;
+}
+
+.footerLabel {
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.footerBrand {
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.footerText {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.footerLink {
+  display: block;
+  width: fit-content;
+  margin-bottom: 7px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footerLink:hover {
+  color: var(--accent);
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.copyright {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (width < 680px) {
+  .ctaInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .ctaCopy {
+    flex: none;
+  }
+
+  .footerTop {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footerBlock {
+    flex: none;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

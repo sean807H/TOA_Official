@@ -1,0 +1,167 @@
+.banner {
+  padding: 54px 24px;
+  background: var(--background);
+}
+
+.bannerInner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.bannerEyebrow {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bannerTitle {
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 40px;
+  line-height: 50px;
+  font-weight: 800;
+}
+
+.bannerDescription {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.recordsSection {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 44px 24px 64px;
+}
+
+.bodyText {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.noticeBox {
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--background);
+}
+
+.noticeTitle {
+  margin-bottom: 6px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.recordActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.recordCount {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.recordList {
+  border-top: 1px solid var(--border);
+}
+
+.recordListHeader {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recordRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.periodColumn {
+  flex-shrink: 0;
+  width: 170px;
+}
+
+.projectColumn {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.clientColumn {
+  flex-shrink: 0;
+  width: 200px;
+  text-align: right;
+}
+
+.recordPeriod {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recordProject {
+  color: var(--primary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.recordClient {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  border-radius: 18px;
+  background: var(--background);
+}
+
+.emptyTitle {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (width < 640px) {
+  .recordListHeader {
+    display: none;
+  }
+
+  .recordRow {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .periodColumn,
+  .projectColumn,
+  .clientColumn {
+    flex: none;
+    width: 100%;
+    text-align: left;
+  }
+}
