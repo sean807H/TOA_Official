@@ -1,4 +1,14 @@
+import { IBM_Plex_Mono } from 'next/font/google';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
+
+// 번호, 날짜, 전화번호 같은 수치 표기에 쓰는 고정폭 글꼴
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata = {
   title: {
@@ -10,12 +20,12 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f4f7fb',
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth">
+    <html lang="ko" data-scroll-behavior="smooth" className={mono.variable}>
       <body>{children}</body>
     </html>
   );

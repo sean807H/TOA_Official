@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { menuItems } from '@/data/site';
+import { CONTACT_PHONE, menuItems } from '@/data/site';
 import HomeLink from './HomeLink';
 import styles from './Header.module.css';
 
@@ -73,7 +73,7 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className={styles.header}>
-      <div className={styles.inner}>
+      <div className={`container ${styles.inner}`}>
         <HomeLink className={styles.brand}>
           <span className={styles.brandName}>(주)토아엔지니어링</span>
           <span className={styles.brandCaption}>측량 및 지형공간정보 전문기관</span>
@@ -108,6 +108,9 @@ export default function Header() {
             );
           })}
         </nav>
+        <a className={`mono ${styles.phone}`} href={`tel:${CONTACT_PHONE.replaceAll('-', '')}`}>
+          {CONTACT_PHONE}
+        </a>
       </div>
     </header>
   );

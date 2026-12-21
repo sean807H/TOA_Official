@@ -1,104 +1,126 @@
 .banner {
-  padding: 54px 24px;
-  background: var(--background);
+  padding-top: 72px;
 }
 
-.bannerInner {
-  width: 100%;
-  max-width: var(--content-width);
-  margin: 0 auto;
+.bannerLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.bannerEyebrow {
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+.bannerLabel::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
 }
 
 .bannerTitle {
-  margin-bottom: 10px;
-  color: var(--primary);
-  font-size: 40px;
-  line-height: 50px;
+  margin-bottom: 14px;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.2;
   font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .bannerDescription {
   color: var(--muted);
-  font-size: 15px;
-  line-height: 24px;
+  font-size: 17px;
+}
+
+.tabs {
+  display: flex;
+  gap: 32px;
+  margin-top: 56px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.tab {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 0 14px;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tabActive {
+  box-shadow: inset 0 -3px 0 var(--accent);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.tabCount {
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .recordsSection {
-  width: 100%;
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 44px 24px 64px;
+  padding-top: 32px;
+  padding-bottom: 112px;
 }
 
 .bodyText {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 15px;
 }
 
 .noticeBox {
-  margin-bottom: 20px;
-  padding: 20px;
-  border-radius: 16px;
-  background: var(--background);
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 24px;
+  margin-bottom: 32px;
+  padding: 22px 24px;
+  background: var(--soft);
 }
 
 .noticeTitle {
-  margin-bottom: 6px;
-  color: var(--primary);
   font-size: 15px;
   font-weight: 700;
-}
-
-.recordActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  line-height: 1.65;
 }
 
 .recordCount {
+  margin-bottom: 14px;
   color: var(--muted);
   font-size: 14px;
-  font-weight: 700;
 }
 
 .recordList {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--ink);
 }
 
 .recordListHeader {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .recordRow {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+  gap: 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .periodColumn {
   flex-shrink: 0;
-  width: 170px;
+  width: 200px;
 }
 
 .projectColumn {
@@ -108,53 +130,65 @@
 
 .clientColumn {
   flex-shrink: 0;
-  width: 200px;
+  width: 220px;
   text-align: right;
 }
 
 .recordPeriod {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
+  color: var(--muted);
+  font-size: 13.5px;
 }
 
 .recordProject {
-  color: var(--primary);
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 
 .recordClient {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 .emptyState {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 32px;
-  border-radius: 18px;
-  background: var(--background);
+  padding: 40px 24px;
+  background: var(--soft);
+  text-align: center;
 }
 
 .emptyTitle {
-  margin-bottom: 8px;
-  color: var(--primary);
-  font-size: 16px;
+  margin-bottom: 6px;
   font-weight: 700;
 }
 
-@media (width < 640px) {
+@media (width < 760px) {
+  .banner {
+    padding-top: 44px;
+  }
+
+  .tabs {
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .recordsSection {
+    padding-bottom: 72px;
+  }
+
+  .noticeBox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .recordListHeader {
     display: none;
   }
 
   .recordRow {
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
+    padding: 16px 0;
   }
 
   .periodColumn,

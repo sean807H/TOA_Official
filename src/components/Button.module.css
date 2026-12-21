@@ -2,28 +2,34 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 52px;
-  padding: 12px 22px;
-  border: 1px solid transparent;
-  border-radius: 13px;
-  background: var(--accent);
+  padding: 12px 26px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
   color: var(--white);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   text-align: center;
-  transition: opacity 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .button:hover {
-  opacity: 0.9;
-}
-
-.button:active {
-  opacity: 0.78;
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .outline {
-  border-color: var(--border);
-  background: var(--white);
-  color: var(--primary);
+  background: transparent;
+  color: var(--ink);
+}
+
+.outline:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
 }

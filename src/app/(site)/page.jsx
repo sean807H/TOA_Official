@@ -1,16 +1,25 @@
 import Image from 'next/image';
 import Button from '@/components/Button';
-import { CONTACT_EMAIL, businessAreas, capabilities, deliverables, workflow } from '@/data/site';
+import {
+  CONTACT_EMAIL,
+  businessAreas,
+  capabilities,
+  clients,
+  deliverables,
+  facts,
+  workflow,
+} from '@/data/site';
 import styles from './home.module.css';
 
 const twoDigits = (index) => String(index + 1).padStart(2, '0');
 
-function SectionHeading({ title, description }) {
+function SectionHeader({ index, title, description }) {
   return (
-    <div className={styles.sectionHeading}>
+    <header className={styles.sectionHeader}>
+      <span className={`mono ${styles.sectionIndex}`}>{index}</span>
       <h2 className={styles.sectionTitle}>{title}</h2>
       <p className={styles.sectionDescription}>{description}</p>
-    </div>
+    </header>
   );
 }
 
@@ -18,13 +27,13 @@ export default function HomePage() {
   return (
     <>
       <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <div className={styles.heroContent}>
-            <p className={styles.heroEyebrow}>측량 및 지형공간정보 전문기관</p>
+        <div className={`container ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.heroLabel}>측량 및 지형공간정보 전문기관</p>
             <h1 className={styles.heroTitle}>
               정확한 측량과
               <br />
-              <span className={styles.heroTitleAccent}>믿을 수 있는 성과</span>
+              믿을 수 있는 성과
             </h1>
             <p className={styles.heroDescription}>
               공공측량, 드론측량, GIS, 지반조사를 수행하고 기술사 검토를 거친 성과품을 제공합니다.
@@ -32,11 +41,11 @@ export default function HomePage() {
             <div className={styles.buttonRow}>
               <Button href={`mailto:${CONTACT_EMAIL}`}>프로젝트 상담하기</Button>
               <Button href="/records/survey" outline>
-                수행실적 보기
+                수행실적 보기 <span aria-hidden="true">→</span>
               </Button>
             </div>
           </div>
-          <div className={styles.heroVisual}>
+          <figure className={styles.heroFigure}>
             <div className={styles.heroVideoFrame}>
               <video
                 className={styles.heroVideo}
@@ -52,22 +61,42 @@ export default function HomePage() {
                 <source src="/videos/homepage-video.mp4" type="video/mp4" />
               </video>
             </div>
-            <p className={styles.heroVideoCaption}>토아엔지니어링 소개 영상</p>
+            <figcaption className={styles.heroCaption}>토아엔지니어링 소개 영상</figcaption>
+          </figure>
+        </div>
+
+        <div className="container">
+          <ul className={styles.facts}>
+            {facts.map((fact) => (
+              <li key={fact.label} className={styles.fact}>
+                <strong className={styles.factValue}>{fact.value}</strong>
+                <span className={styles.factLabel}>{fact.label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.clients}>
+            <h2 className={styles.clientsLabel}>주요 발주처</h2>
+            <ul className={styles.clientList}>
+              {clients.map((client) => (
+                <li key={client}>{client}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       <section id="capabilities" className={styles.section}>
-        <div className={styles.sectionInner}>
-          <SectionHeading
+        <div className="container">
+          <SectionHeader
+            index="01"
             title="토아엔지니어링의 핵심역량"
             description="기술사 검토, 관련 면허, 현장 장비를 바탕으로 프로젝트를 수행합니다."
           />
-          <ul className={styles.cardGrid}>
+          <ul className={styles.capabilityGrid}>
             {capabilities.map((item) => (
-              <li key={item.number} className={styles.capabilityCard}>
-                <p className={styles.cardNumber}>{item.number}</p>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
+              <li key={item.number} className={styles.capability}>
+                <span className={`mono ${styles.itemIndex}`}>{item.number}</span>
+                <h3 className={styles.capabilityTitle}>{item.title}</h3>
                 <p className={styles.bodyText}>{item.description}</p>
               </li>
             ))}
@@ -75,88 +104,104 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="business" className={`${styles.section} ${styles.altSection}`}>
-        <div className={styles.sectionInner}>
-          <SectionHeading
+      <section id="business" className={`${styles.section} ${styles.softSection}`}>
+        <div className="container">
+          <SectionHeader
+            index="02"
             title="사업 분야"
             description="공공측량부터 드론측량, GIS, 지반조사까지 수행합니다."
           />
-          <div className={styles.businessGrid}>
+          <div className={styles.areaTable}>
+            <div className={styles.areaHead} aria-hidden="true">
+              <span>분야</span>
+              <span>주요 과업 및 데이터</span>
+              <span>토아엔지니어링의 강점</span>
+            </div>
             {businessAreas.map((area, index) => (
-              <article key={area.title} className={styles.businessCard}>
-                <div className={styles.businessCardHeading}>
-                  <span className={styles.businessNumber}>{twoDigits(index)}</span>
-                  <h3 className={`${styles.cardTitle} ${styles.businessTitle}`}>{area.title}</h3>
+              <article key={area.title} className={styles.areaRow}>
+                <h3 className={styles.areaTitle}>
+                  <span className={`mono ${styles.itemIndex}`}>{twoDigits(index)}</span>
+                  {area.title}
+                </h3>
+                <div>
+                  <p className={styles.areaLabel}>주요 과업 및 데이터</p>
+                  <ul className={styles.areaList}>
+                    {area.tasks.map((task) => (
+                      <li key={task}>{task}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className={styles.listLabel}>주요 과업 및 데이터</p>
-                <ul>
-                  {area.tasks.map((task) => (
-                    <li key={task} className={styles.bulletText}>
-                      <span aria-hidden="true">•</span>
-                      {task}
-                    </li>
-                  ))}
-                </ul>
-                <p className={styles.listLabel}>토아엔지니어링의 강점</p>
-                <ul>
-                  {area.strengths.map((strength) => (
-                    <li key={strength} className={styles.bulletText}>
-                      <span aria-hidden="true">✓</span>
-                      {strength}
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <p className={styles.areaLabel}>토아엔지니어링의 강점</p>
+                  <ul className={`${styles.areaList} ${styles.strengthList}`}>
+                    {area.strengths.map((strength) => (
+                      <li key={strength}>{strength}</li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="process" className={`${styles.section} ${styles.altSection}`}>
-        <div className={styles.sectionInner}>
-          <SectionHeading title="드론 측량 프로세스" description="계획 수립부터 성과품 검수까지" />
+      <section id="process" className={`${styles.section} ${styles.darkSection}`}>
+        <div className="container">
+          <SectionHeader
+            index="03"
+            title="드론 측량 프로세스"
+            description="계획 수립부터 성과품 검수까지"
+          />
           <ol className={styles.stepGrid}>
             {workflow.map((step, index) => (
-              <li key={step.title} className={styles.stepCard}>
+              <li key={step.title} className={styles.step}>
                 <div className={styles.stepImageFrame}>
                   <Image
                     src={step.image}
                     alt={`${step.title} 과정 이미지`}
                     fill
-                    sizes="(min-width: 760px) 88px, 50vw"
+                    sizes="120px"
                     className={styles.stepImage}
                   />
                 </div>
-                <div className={styles.stepCardContent}>
-                  <span className={styles.stepBadge}>{twoDigits(index)}</span>
+                <div>
+                  <span className={`mono ${styles.stepIndex}`}>{twoDigits(index)}</span>
                   <h3 className={styles.stepTitle}>{step.title}</h3>
                 </div>
               </li>
             ))}
           </ol>
-          <div className={styles.deliverablesPanel}>
-            <div className={styles.deliverablesHeading}>
-              <h3 className={styles.subheading}>주요 결과물</h3>
-              <p className={styles.deliverablesHint}>드론 측량 결과로 제작하는 성과품</p>
-            </div>
-            <ul className={styles.deliverableGrid}>
-              {deliverables.map((item) => (
-                <li key={item.title} className={styles.deliverableCard}>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <SectionHeader
+            index="04"
+            title="주요 결과물"
+            description="드론 측량 결과로 제작하는 성과품"
+          />
+          <ul className={styles.deliverableGrid}>
+            {deliverables.map((item) => (
+              <li key={item.title}>
+                <figure>
                   <div className={styles.deliverableImageFrame}>
                     <Image
                       src={item.image}
                       alt={`${item.title} 결과물 이미지`}
                       fill
-                      sizes="(min-width: 980px) 250px, (min-width: 560px) 50vw, 100vw"
+                      sizes="(min-width: 760px) 50vw, 100vw"
                       className={styles.deliverableImage}
                     />
                   </div>
-                  <h4 className={styles.cardTitle}>{item.title}</h4>
-                  <p className={styles.bodyText}>{item.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <figcaption className={styles.deliverableCaption}>
+                    <h3 className={styles.deliverableTitle}>{item.title}</h3>
+                    <p className={styles.bodyText}>{item.description}</p>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

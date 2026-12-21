@@ -1,5 +1,5 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Button from '@/components/Button';
 import { recordTypes } from '@/data/site';
 import styles from './records.module.css';
 
@@ -27,13 +27,26 @@ export default async function RecordsPage({ params }) {
   return (
     <>
       <section className={styles.banner}>
-        <div className={styles.bannerInner}>
-          <p className={styles.bannerEyebrow}>주요 용역</p>
+        <div className="container">
+          <p className={styles.bannerLabel}>주요 용역</p>
           <h1 className={styles.bannerTitle}>{config.title}</h1>
           <p className={styles.bannerDescription}>{config.description}</p>
+          <nav className={styles.tabs} aria-label="실적 구분">
+            {Object.entries(recordTypes).map(([key, item]) => (
+              <Link
+                key={key}
+                href={`/records/${key}`}
+                className={key === type ? `${styles.tab} ${styles.tabActive}` : styles.tab}
+                aria-current={key === type ? 'page' : undefined}
+              >
+                {item.tabLabel}
+                <span className={`mono ${styles.tabCount}`}>{item.records.length}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
-      <section className={styles.recordsSection}>
+      <section className={`container ${styles.recordsSection}`}>
         {!isSurvey ? (
           <div className={styles.noticeBox}>
             <h2 className={styles.noticeTitle}>업종 등록 및 수행 범위</h2>
@@ -43,16 +56,11 @@ export default async function RecordsPage({ params }) {
             </p>
           </div>
         ) : null}
-        <div className={styles.recordActions}>
-          <p className={styles.recordCount}>
-            {isSurvey
-              ? `총 ${records.length}건의 주요 측량 용역 실적`
-              : `총 ${records.length}건의 지반조사 용역 실적`}
-          </p>
-          <Button href={isSurvey ? '/records/geo' : '/records/survey'} outline>
-            {isSurvey ? '지반조사 실적 보기 →' : '← 측량 실적 보기'}
-          </Button>
-        </div>
+        <p className={styles.recordCount}>
+          {isSurvey
+            ? `총 ${records.length}건의 주요 측량 용역 실적`
+            : `총 ${records.length}건의 지반조사 용역 실적`}
+        </p>
         {records.length > 0 ? (
           <div className={styles.recordList}>
             <div className={styles.recordListHeader} aria-hidden="true">
@@ -63,7 +71,7 @@ export default async function RecordsPage({ params }) {
             <ul>
               {records.map(([period, project, client], index) => (
                 <li key={`${period}-${index}`} className={styles.recordRow}>
-                  <span className={`${styles.recordPeriod} ${styles.periodColumn}`}>{period}</span>
+                  <span className={`mono ${styles.recordPeriod} ${styles.periodColumn}`}>{period}</span>
                   <span className={`${styles.recordProject} ${styles.projectColumn}`}>{project}</span>
                   {client ? (
                     <span className={`${styles.recordClient} ${styles.clientColumn}`}>{client}</span>

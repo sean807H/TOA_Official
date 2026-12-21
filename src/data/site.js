@@ -166,11 +166,13 @@ export const CONTACT_PHONE = '02-2142-9296';
 
 export const recordTypes = {
   survey: {
+    tabLabel: '측량 실적',
     title: '측량 수행실적',
     description: '(주)토아엔지니어링 공공측량·드론측량·설계측량 주요 용역 수행 실적',
     records: surveyRecords,
   },
   geo: {
+    tabLabel: '지반조사 실적',
     title: '지반조사 수행실적',
     description: '지질조사 및 탐사업 (엔지니어링사업 토질·지질) 등록 업체',
     records: geoRecords,
@@ -185,4 +187,14 @@ export const menuItems = [
   { label: '측량 실적', href: '/records/survey' },
   { label: '지반조사 실적', href: '/records/geo' },
   { label: '문의', href: '/#contact', section: 'contact' },
+];
+
+// 측량 실적에서 중복을 뺀 발주처 목록 (실적 순서 유지)
+export const clients = [...new Set(surveyRecords.map(([, , client]) => client))];
+
+export const facts = [
+  { value: `${surveyRecords.length}건`, label: '측량 주요 용역 실적' },
+  { value: `${geoRecords.length}건`, label: '지반조사 용역 실적' },
+  { value: '기술사 보유', label: '측량 및 지형공간정보기술사 직접 지휘' },
+  { value: '면허 2종', label: '공공측량업 · 지질조사 및 탐사업' },
 ];

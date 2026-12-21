@@ -30,6 +30,6 @@ PowerShell에서 `npm`이 스크립트 실행 정책으로 차단되면 `npm.cmd
 - `src/assets/`: 이미지 (`next/image`로 최적화)
 - `public/videos/`: 메인 화면 영상과 포스터
 
-스타일은 CSS Modules를 사용합니다. 헤더와 홈 링크만 클라이언트 컴포넌트이고 나머지는 서버 컴포넌트입니다.
+스타일은 CSS Modules를 사용합니다. 색상 변수와 공통 클래스(`container`, `mono`)는 `globals.css`에 있고, 글꼴은 Pretendard(본문)와 IBM Plex Mono(번호·날짜·전화번호)입니다. 헤더와 홈 링크만 클라이언트 컴포넌트이고 나머지는 서버 컴포넌트입니다.
 
 관리자 화면과 서버 API는 공개 사이트와 분리해 `src/app/admin/`, `src/app/api/` 아래에 추가합니다.
