@@ -4,7 +4,6 @@ import {
   CONTACT_EMAIL,
   businessAreas,
   capabilities,
-  clients,
   deliverables,
   facts,
   workflow,
@@ -29,14 +28,14 @@ export default function HomePage() {
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.heroLabel}>측량 및 지형공간정보 전문기관</p>
+            <p className={styles.heroLabel}>측량 및 지형공간정보 구축 전문기관</p>
             <h1 className={styles.heroTitle}>
               정확한 측량과
               <br />
               믿을 수 있는 성과
             </h1>
             <p className={styles.heroDescription}>
-              공공측량, 드론측량, GIS, 지반조사를 수행하고 기술사 검토를 거친 성과품을 제공합니다.
+              공공측량, 드론측량, GIS측량, 지반조사 등을 수행하고 특급기술자의 검토를 거친 정확도 높은 성과품을 제공합니다.
             </p>
             <div className={styles.buttonRow}>
               <Button href={`mailto:${CONTACT_EMAIL}`}>프로젝트 상담하기</Button>
@@ -74,14 +73,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className={styles.clients}>
-            <h2 className={styles.clientsLabel}>주요 발주처</h2>
-            <ul className={styles.clientList}>
-              {clients.map((client) => (
-                <li key={client}>{client}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
@@ -90,7 +81,7 @@ export default function HomePage() {
           <SectionHeader
             index="01"
             title="토아엔지니어링의 핵심역량"
-            description="기술사 검토, 관련 면허, 현장 장비를 바탕으로 프로젝트를 수행합니다."
+            description="4차산업 8개 핵심 기술인 드론을 이용한 측량을 바탕으로 설계측량, 시공측량, 검측 및 안전점검 프로젝트를 수행합니다."
           />
           <ul className={styles.capabilityGrid}>
             {capabilities.map((item) => (
@@ -109,7 +100,7 @@ export default function HomePage() {
           <SectionHeader
             index="02"
             title="사업 분야"
-            description="공공측량부터 드론측량, GIS, 지반조사까지 수행합니다."
+            description="공공측량부터 드론측량, GIS측량, 설계측량, 지반조사까지 수행합니다."
           />
           <div className={styles.areaTable}>
             <div className={styles.areaHead} aria-hidden="true">

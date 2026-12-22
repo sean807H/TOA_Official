@@ -70,13 +70,14 @@
   font-size: 13px;
 }
 
-/* ---------- 실적 요약 / 발주처 ---------- */
+/* ---------- 실적 요약 ---------- */
 
 .facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 88px;
   border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .fact {
@@ -103,30 +104,6 @@
 .factLabel {
   color: var(--muted);
   font-size: 14px;
-}
-
-.clients {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 24px;
-  padding: 26px 0 30px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.clientsLabel {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.9;
-}
-
-.clientList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.9;
 }
 
 /* ---------- 섹션 공통 ---------- */
@@ -455,11 +432,6 @@
 
   .factLabel {
     font-size: 13px;
-  }
-
-  .clients {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
   }
 
   .section {
